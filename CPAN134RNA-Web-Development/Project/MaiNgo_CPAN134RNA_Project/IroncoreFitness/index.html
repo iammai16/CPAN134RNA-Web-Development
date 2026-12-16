@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ironcore Fitness | Built for Progress</title>
+
+    <link rel="stylesheet" href="style/main.css">
+
+    <style>
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 700px;
+
+            background-image:
+                linear-gradient(
+                    to right,
+                    rgba(0, 0, 0, 0.90),
+                    rgba(0, 0, 0, 0.30),
+                    rgba(0, 0, 0, 0.05)
+                ),
+                url("images/hero.jpg"),
+                url("images/gym.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: flex-end;
+
+            padding: 80px 6%;
+
+            border-bottom: 5px solid #b6ff00;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 100px);
+            line-height: 1.02;
+            margin: 20px 0 25px;
+        }
+
+        .hero-description {
+            max-width: 440px;
+            color: #dddddd;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+
+        /* ABOUT US SECTION */
+
+        .about-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .about-heading .eyebrow {
+            width: 20%;
+        }
+
+        .about-heading h2 {
+            flex: 1;
+            margin: 0;
+            font-size: 50px;
+        }
+
+        .about-layout {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .about-stat {
+            flex: 0.7;
+        }
+
+        .about-stat h2 {
+            font-size: 65px;
+            color: #b6ff00;
+            margin: 0;
+        }
+
+        .about-images {
+            display: flex;
+            gap: 15px;
+            flex: 1.8;
+        }
+
+        .about-images img {
+            width: calc(50% - 7.5px);
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+
+        /* FACILITIES SECTION */
+
+        .facilities {
+            background-color: #0b0b0b;
+            border-top: 1px solid #222222;
+            border-bottom: 2px solid #b6ff00;
+            border-radius: 35px;
+        }
+
+        .facility-grid {
+            display: flex;
+            gap: 20px;
+        }
+
+        .facility-card {
+            flex: 1;
+            background-color: #101010;
+            border: 1px solid #292929;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .facility-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .facility-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .facility-content {
+            padding: 25px;
+        }
+
+        .facility-number {
+            color: #b6ff00;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .facility-content h3 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .facility-content a {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .facility-card.special {
+            background-color: #b6ff00;
+            color: black;
+        }
+
+        .special p,
+        .special a,
+        .special .facility-number {
+            color: #151515;
+        }
+
+
+        /* TRAINING PHILOSOPHY - FLOAT */
+
+        .philosophy {
+            display: flow-root;
+            border: 1px solid #292929;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .philosophy img {
+            float: right;
+            width: 48%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 0 0 20px 35px;
+        }
+
+        .philosophy h2 {
+            margin: 10px 0 20px;
+        }
+
+
+        /* RESPONSIVE CSS */
+
+        @media screen and (max-width: 900px) {
+
+            .hero {
+                min-height: 550px;
+                padding: 45px 6%;
+            }
+
+            .about-layout {
+                flex-wrap: wrap;
+            }
+
+            .about-stat,
+            .about-images,
+            .about-text {
+                flex: 1 1 100%;
+            }
+
+            .facility-grid {
+                flex-wrap: wrap;
+            }
+
+            .facility-card {
+                flex: 1 1 260px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+
+            .hero {
+                min-height: 500px;
+                background-position: 65% center;
+                border-radius: 0 0 25px 25px;
+            }
+
+            .about-heading {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .about-heading .eyebrow {
+                width: 100%;
+            }
+
+            .about-heading h2 {
+                font-size: 35px;
+            }
+
+            .about-images img {
+                height: 230px;
+            }
+
+            .facility-grid {
+                flex-direction: column;
+            }
+
+            .philosophy img {
+                float: none;
+                width: 100%;
+                margin: 0 0 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+         ========================= -->
+
+    <header>
+
+        <div class="header-inner">
+
+            <a href="index.html">
+                <img class="logo"
+                     src="images/logo.svg"
+                     alt="Ironcore Fitness Logo">
+            </a>
+
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#facilities">Facilities</a>
+                <a href="membership.html">Membership</a>
+            </nav>
+
+            <a class="btn" href="register.html">
+                Join Us
+                <span class="arrow">&rarr;</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             HERO BANNER
+             ========================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    Built for progress. Designed for you.
+                </p>
+
+                <h1>
+                    BUILT FOR THE<br>
+                    ONES WHO<br>
+                    <span class="highlight">NEVER SETTLE.</span>
+                </h1>
+
+                <p class="hero-description">
+                    This is more than a place to work out.
+                    It is where discipline meets ambition.
+                    Every rep brings you one step closer
+                    to the strongest version of yourself.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a class="btn" href="register.html">
+                        Get Started Now
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="membership.html">
+                        View Pricing
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ABOUT US
+             ========================= -->
+
+        <section class="section container" id="about">
+
+            <div class="about-heading">
+
+                <p class="eyebrow">About Us</p>
+
+                <h2>
+                    Where Consistency<br>
+                    Creates Change.
+                </h2>
+
+            </div>
+
+            <div class="about-layout">
+
+                <div class="about-stat">
+
+                    <h2>7</h2>
+
+                    <p class="eyebrow">Days a Week</p>
+
+                    <p>
+                        Make fitness a part of your everyday life.
+                    </p>
+
+                </div>
+
+                <div class="about-images">
+
+                    <img src="images/training1.jpg"
+                         alt="Athlete performing a workout">
+
+                    <img src="images/training2.jpg"
+                         alt="Athlete training with dumbbells">
+
+                </div>
+
+                <div class="about-text">
+
+                    <p>
+                        We are more than just a gym.
+                        Ironcore Fitness is a space built
+                        for progress and personal growth.
+                    </p>
+
+                    <p>
+                        From beginners to experienced
+                        athletes, our environment is
+                        designed to help you push your limits.
+                    </p>
+
+                    <a class="btn" href="register.html">
+                        Join Our Community
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FACILITIES
+             ========================= -->
+
+        <section class="section facilities" id="facilities">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">Our Facilities</p>
+
+                    <h2>
+                        Programs Designed<br>
+                        for Every Fitness Level.
+                    </h2>
+
+                    <p>
+                        Everything you need to become stronger,
+                        healthier and more confident.
+                    </p>
+
+                </div>
+
+                <div class="facility-grid">
+
+                    <article class="facility-card">
+
+                        <img src="images/strength.jpg"
+                             alt="Gym strength equipment">
+
+                        <div class="facility-content">
+
+                            <span class="facility-number">
+                                01 / STRENGTH
+                            </span>
+
+                            <h3>Strength Training</h3>
+
+                            <p>
+                                Build muscle and develop
+                                functional strength using
+                                free weights and resistance
+                                machines.
+                            </p>
+
+                            <a href="membership.html">
+                                VIEW DETAILS &rarr;
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="facility-card special">
+
+                        <img src="images/cardio.jpg"
+                             alt="Cardio machines">
+
+                        <div class="facility-content">
+
+                            <span class="facility-number">
+                                02 / ENDURANCE
+                            </span>
+
+                            <h3>Cardio Zone</h3>
+
+                            <p>
+                                Improve your cardiovascular
+                                health and endurance through
+                                treadmill, cycling and
+                                cardio workouts.
+                            </p>
+
+                            <a href="membership.html">
+                                VIEW DETAILS &rarr;
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="facility-card">
+
+                        <img src="images/training2.jpg"
+                             alt="Personal strength training">
+
+                        <div class="facility-content">
+
+                            <span class="facility-number">
+                                03 / PERFORMANCE
+                            </span>
+
+                            <h3>Personal Training</h3>
+
+                            <p>
+                                Receive individual guidance
+                                and develop a training routine
+                                that supports your personal
+                                fitness goals.
+                            </p>
+
+                            <a href="membership.html">
+                                VIEW DETAILS &rarr;
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TRAINING PHILOSOPHY
+             ========================= -->
+
+        <section class="section container">
+
+            <div class="philosophy">
+
+                <img src="images/gym.jpg"
+                     alt="Ironcore Fitness gym facilities">
+
+                <p class="eyebrow">Our Philosophy</p>
+
+                <h2>
+                    Stronger Than<br>
+                    Yesterday.
+                </h2>
+
+                <p>
+                    Fitness is not about being better
+                    than someone else. It is about becoming
+                    better than you were yesterday.
+                </p>
+
+                <p>
+                    Our mission is to provide a welcoming
+                    environment where every member can build
+                    confidence, discipline and healthy habits.
+                </p>
+
+                <a class="btn" href="membership.html">
+                    Explore Memberships
+                    <span class="arrow">&rarr;</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             MEMBERSHIP PREVIEW
+             ========================= -->
+
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Our Pricing</p>
+
+                <h2>
+                    Serious Plans for<br>
+                    Serious Fitness Goals.
+                </h2>
+
+                <p>
+                    One goal. Three ways to get there.
+                </p>
+
+            </div>
+
+            <div class="pricing-grid">
+
+                <!-- Basic Plan -->
+
+                <article class="plan-card">
+
+                    <div class="plan-heading">
+
+                        <h3>Basic Plan</h3>
+
+                        <p>
+                            Everything you need to start
+                            your fitness journey.
+                        </p>
+
+                    </div>
+
+                    <div class="plan-body">
+
+                        <div class="price">
+                            $25<span> / month</span>
+                        </div>
+
+                        <ul class="plan-features">
+                            <li>Gym access</li>
+                            <li>Cardio equipment</li>
+                            <li>Strength equipment</li>
+                        </ul>
+
+                        <a class="btn" href="membership.html">
+                            View Plan
+                            <span class="arrow">&rarr;</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Premium Plan -->
+
+                <article class="plan-card featured">
+
+                    <div class="plan-heading">
+
+                        <h3>Premium Plan</h3>
+
+                        <p>
+                            Take your fitness routine
+                            to the next level.
+                        </p>
+
+                    </div>
+
+                    <div class="plan-body">
+
+                        <div class="price">
+                            $45<span> / month</span>
+                        </div>
+
+                        <ul class="plan-features">
+                            <li>All Basic benefits</li>
+                            <li>Group fitness classes</li>
+                            <li>Locker access</li>
+                        </ul>
+
+                        <a class="btn" href="membership.html">
+                            View Plan
+                            <span class="arrow">&rarr;</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Elite Plan -->
+
+                <article class="plan-card">
+
+                    <div class="plan-heading">
+
+                        <h3>Elite Plan</h3>
+
+                        <p>
+                            The complete fitness experience
+                            for ambitious members.
+                        </p>
+
+                    </div>
+
+                    <div class="plan-body">
+
+                        <div class="price">
+                            $70<span> / month</span>
+                        </div>
+
+                        <ul class="plan-features">
+                            <li>All Premium benefits</li>
+                            <li>Personal training</li>
+                            <li>Monthly guest pass</li>
+                        </ul>
+
+                        <a class="btn" href="membership.html">
+                            View Plan
+                            <span class="arrow">&rarr;</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CALL TO ACTION
+             ========================= -->
+
+        <section class="container cta">
+
+            <h2>Your Transformation Starts Here.</h2>
+
+            <p>
+                Stop waiting. Start building the strongest
+                version of yourself.
+            </p>
+
+            <a class="btn" href="register.html">
+                Become a Member
+                <span class="arrow">&rarr;</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-column">
+
+                    <img class="footer-logo"
+                         src="images/logo.svg"
+                         alt="Ironcore Fitness Logo">
+
+                    <p>
+                        Built for progress.
+                        Designed for every fitness level.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <p><a href="index.html">Home</a></p>
+
+                    <p><a href="membership.html">Membership</a></p>
+
+                    <p><a href="register.html">Join Us</a></p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Opening Hours</h3>
+
+                    <p>Mon - Fri: 6 AM - 11 PM</p>
+
+                    <p>Sat - Sun: 8 AM - 9 PM</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 Ironcore Fitness.
+                    Mai Ngo.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

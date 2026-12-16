@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Membership | Ironcore Fitness</title>
+
+    <link rel="stylesheet" href="style/main.css">
+
+    <style>
+
+        /* MEMBERSHIP BANNER */
+
+        .membership-banner {
+            min-height: 360px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.85)
+                ),
+                url("images/strength.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 50px 20px;
+
+            border-bottom: 4px solid #b6ff00;
+            border-radius: 0 0 35px 35px;
+        }
+
+        .membership-banner h1 {
+            margin: 15px 0;
+            font-size: clamp(40px, 6vw, 75px);
+        }
+
+        .membership-banner p {
+            color: #dddddd;
+        }
+
+        .membership-banner .eyebrow {
+            color: #b6ff00;
+        }
+
+
+        /* MEMBERSHIP COMPARISON TABLE */
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid #333333;
+            border-radius: 15px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+            background-color: #101010;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #292929;
+        }
+
+        th {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 21px;
+            font-weight: normal;
+            background-color: #1c1c1c;
+        }
+
+        th:first-child,
+        td:first-child {
+            text-align: left;
+        }
+
+        th:nth-child(3) {
+            color: black;
+            background-color: #b6ff00;
+        }
+
+        td:nth-child(3) {
+            background-color: rgba(182, 255, 0, 0.06);
+        }
+
+        tr:hover td {
+            background-color: #202020;
+        }
+
+        .yes {
+            color: #b6ff00;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .no {
+            color: #777777;
+        }
+
+        .table-note {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+
+        /* BENEFITS SECTION */
+
+        .benefits-layout {
+            display: flex;
+            align-items: stretch;
+            gap: 25px;
+        }
+
+        .benefits-image {
+            flex: 1;
+        }
+
+        .benefits-image img {
+            height: 100%;
+            min-height: 420px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .benefits-content {
+            flex: 1.2;
+        }
+
+        .benefit {
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            background-color: #111111;
+            border-left: 3px solid #b6ff00;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .benefit h3 {
+            margin: 0 0 10px;
+        }
+
+        .benefit p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+
+        /* FAQ SECTION */
+
+        .faq {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        details {
+            background-color: #121212;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 20px 25px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+        }
+
+        summary::marker {
+            color: #b6ff00;
+        }
+
+        details[open] {
+            border-color: #b6ff00;
+        }
+
+        details p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media screen and (max-width: 700px) {
+
+            .membership-banner {
+                min-height: 300px;
+            }
+
+            .benefits-layout {
+                flex-direction: column;
+            }
+
+            .benefits-image img {
+                height: 300px;
+                min-height: 0;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-inner">
+
+            <a href="index.html">
+
+                <img class="logo"
+                     src="images/logo.svg"
+                     alt="Ironcore Fitness Logo">
+
+            </a>
+
+            <nav>
+
+                <a href="index.html">Home</a>
+
+                <a href="index.html#about">About Us</a>
+
+                <a href="index.html#facilities">Facilities</a>
+
+                <a href="membership.html" class="active">
+                    Membership
+                </a>
+
+            </nav>
+
+            <a class="btn" href="register.html">
+
+                Join Us
+
+                <span class="arrow">&rarr;</span>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- MEMBERSHIP BANNER -->
+
+        <section class="membership-banner">
+
+            <div>
+
+                <p class="eyebrow">Invest in Yourself</p>
+
+                <h1>
+                    YOUR GOALS.<br>
+
+                    <span class="highlight">YOUR PLAN.</span>
+                </h1>
+
+                <p>
+                    Choose a membership that fits
+                    your lifestyle and fitness ambitions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRICING SECTION -->
+
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Our Memberships</p>
+
+                <h2>
+                    Three Plans.<br>
+                    Unlimited Ambition.
+                </h2>
+
+                <p>
+                    All membership prices are in Canadian dollars.
+                </p>
+
+            </div>
+
+
+            <div class="pricing-grid">
+
+                <!-- BASIC PLAN -->
+
+                <article class="plan-card">
+
+                    <div class="plan-heading">
+
+                        <h3>Basic Plan</h3>
+
+                        <p>
+                            A strong foundation for beginners
+                            and independent gym members.
+                        </p>
+
+                    </div>
+
+                    <div class="plan-body">
+
+                        <div class="price">
+
+                            $25<span> / month</span>
+
+                        </div>
+
+                        <strong>What is included:</strong>
+
+                        <ul class="plan-features">
+
+                            <li>Unlimited access during opening hours</li>
+
+                            <li>Strength training equipment</li>
+
+                            <li>Cardio equipment</li>
+
+                            <li>Free weights and dumbbells</li>
+
+                            <li>Access seven days a week</li>
+
+                        </ul>
+
+                        <a class="btn" href="register.html">
+
+                            Get Started Now
+
+                            <span class="arrow">&rarr;</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PREMIUM PLAN -->
+
+                <article class="plan-card featured">
+
+                    <div class="plan-heading">
+
+                        <p class="eyebrow"
+                           style="color: #b6ff00; margin-top: 0;">
+
+                            Recommended Plan
+
+                        </p>
+
+                        <h3>Premium Plan</h3>
+
+                        <p>
+                            More flexibility, more support
+                            and more opportunities to improve.
+                        </p>
+
+                    </div>
+
+                    <div class="plan-body">
+
+                        <div class="price">
+
+                            $45<span> / month</span>
+
+                        </div>
+
+                        <strong>What is included:</strong>
+
+                        <ul class="plan-features">
+
+                            <li>All Basic membership benefits</li>
+
+                            <li>Group fitness classes</li>
+
+                            <li>Locker access</li>
+
+                            <li>Yoga and flexibility classes</li>
+
+                        </ul>
+
+                        <a class="btn" href="register.html">
+
+                            Get Started Now
+
+                            <span class="arrow">&rarr;</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ELITE PLAN -->
+
+                <article class="plan-card">
+
+                    <div class="plan-heading">
+
+                        <h3>Elite Plan</h3>
+
+                        <p>
+                            The complete fitness experience
+                            for members with ambitious goals.
+                        </p>
+
+                    </div>
+
+                    <div class="plan-body">
+
+                        <div class="price">
+
+                            $70<span> / month</span>
+
+                        </div>
+
+                        <strong>What is included:</strong>
+
+                        <ul class="plan-features">
+
+                            <li>All Premium membership benefits</li>
+
+                            <li>One personal training session per month</li>
+
+                            <li>Personalized workout guidance</li>
+
+                            <li>Monthly guest pass</li>
+
+                        </ul>
+
+                        <a class="btn" href="register.html">
+
+                            Get Started Now
+
+                            <span class="arrow">&rarr;</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEMBERSHIP COMPARISON TABLE -->
+
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Compare Memberships</p>
+
+                <h2>Find Your Perfect Fit.</h2>
+
+                <p>
+                    Compare the benefits of each plan
+                    before making your decision.
+                </p>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Membership Features</th>
+
+                            <th scope="col">Basic</th>
+
+                            <th scope="col">Premium</th>
+
+                            <th scope="col">Elite</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Monthly Price</td>
+
+                            <td>$25</td>
+
+                            <td>$45</td>
+
+                            <td>$70</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Gym Access</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Cardio Equipment</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Strength Equipment</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Group Fitness Classes</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Locker Access</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Yoga Classes</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Personal Training Session</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Monthly Guest Pass</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="no">&mdash;</td>
+
+                            <td class="yes">&#10003;</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note">
+
+                &#10003; Included &nbsp; | &nbsp;
+                &mdash; Not Included
+
+            </p>
+
+        </section>
+
+
+        <!-- MEMBERSHIP BENEFITS -->
+
+        <section class="section container">
+
+            <div class="benefits-layout">
+
+                <div class="benefits-image">
+
+                    <img src="images/training1.jpg"
+                         alt="Athlete training at the gym">
+
+                </div>
+
+                <div class="benefits-content">
+
+                    <p class="eyebrow">Why Ironcore?</p>
+
+                    <h2 class="section-title">
+                        More Than a Membership.
+                    </h2>
+
+                    <div class="benefit">
+
+                        <h3>01. Modern Equipment</h3>
+
+                        <p>
+                            Train with a variety of strength
+                            and cardio equipment suitable
+                            for different fitness levels.
+                        </p>
+
+                    </div>
+
+                    <div class="benefit">
+
+                        <h3>02. Flexible Options</h3>
+
+                        <p>
+                            Choose from three membership
+                            plans based on your personal
+                            goals and budget.
+                        </p>
+
+                    </div>
+
+                    <div class="benefit">
+
+                        <h3>03. Supportive Community</h3>
+
+                        <p>
+                            Become part of a community that
+                            values progress, consistency
+                            and personal improvement.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FREQUENTLY ASKED QUESTIONS -->
+
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Have Questions?</p>
+
+                <h2>Frequently Asked Questions.</h2>
+
+            </div>
+
+            <div class="faq">
+
+                <details>
+
+                    <summary>
+                        Which membership is best for beginners?
+                    </summary>
+
+                    <p>
+                        The Basic plan is a good starting point.
+                        It includes gym access, strength
+                        equipment and cardio equipment.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Are group fitness classes included?
+                    </summary>
+
+                    <p>
+                        Group fitness classes are included
+                        in the Premium and Elite membership plans.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Can I bring a friend to the gym?
+                    </summary>
+
+                    <p>
+                        Elite members receive a monthly guest
+                        pass that allows them to bring a friend.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        How do I become a member?
+                    </summary>
+
+                    <p>
+                        Visit the Join Us page and complete
+                        the membership registration form.
+                        This website is a classroom demonstration,
+                        so no real membership will be created.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="container cta">
+
+            <h2>Make Yourself a Priority.</h2>
+
+            <p>
+                Choose your plan and take the first step
+                towards your fitness goals.
+            </p>
+
+            <a class="btn" href="register.html">
+
+                Join Ironcore Today
+
+                <span class="arrow">&rarr;</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-column">
+
+                    <img class="footer-logo"
+                         src="images/logo.svg"
+                         alt="Ironcore Fitness Logo">
+
+                    <p>
+                        Built for progress.
+                        Designed for every fitness level.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <p><a href="index.html">Home</a></p>
+
+                    <p><a href="membership.html">Membership</a></p>
+
+                    <p><a href="register.html">Join Us</a></p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Opening Hours</h3>
+
+                    <p>Mon - Fri: 6 AM - 11 PM</p>
+
+                    <p>Sat - Sun: 8 AM - 9 PM</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 Ironcore Fitness.
+                    Mai Ngo.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

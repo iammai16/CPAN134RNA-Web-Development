@@ -1,0 +1,23 @@
+
+[
+    {
+        "name": "Mai Ngo",
+        "program": "Computer Programming",
+        "gpa": 3.8
+    },
+    {
+        "name": "John Smith",
+        "program": "Computer Science",
+        "gpa": 3.5
+    },
+    {
+        "name": "Anna Brown",
+        "program": "Business Management",
+        "gpa": 3.9
+    },
+    {
+        "name": "David Lee",
+        "program": "Information Technology",
+        "gpa": 3.6
+    }
+]

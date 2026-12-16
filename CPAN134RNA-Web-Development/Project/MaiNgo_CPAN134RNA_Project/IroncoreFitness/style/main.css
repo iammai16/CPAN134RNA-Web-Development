@@ -1,0 +1,532 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* ==================================
+   1. GENERAL STYLING
+   ================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #050505;
+    color: #ffffff;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: normal;
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 65px;
+}
+
+h2 {
+    font-size: 42px;
+}
+
+h3 {
+    font-size: 23px;
+}
+
+p {
+    color: #aaaaaa;
+}
+
+a {
+    color: #b6ff00;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background-color: #b6ff00;
+    color: black;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.eyebrow {
+    color: #b6ff00;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    margin: 10px 0 25px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.highlight {
+    color: #b6ff00;
+}
+
+
+/* ==================================
+   2. HEADER AND NAVIGATION
+   ================================== */
+
+header {
+    background-color: #080808;
+    border-bottom: 1px solid #242424;
+    padding: 15px 0;
+}
+
+.header-inner {
+    width: 92%;
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    width: 230px;
+    height: auto;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaaaaa;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 0;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #b6ff00;
+    border-bottom: 1px solid #b6ff00;
+}
+
+
+/* ==================================
+   3. BUTTONS
+   ================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background-color: #b6ff00;
+    color: #050505;
+    padding: 13px 25px;
+    border: 1px solid #b6ff00;
+    border-radius: 50px;
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: white;
+    color: black;
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+.arrow {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 29px;
+    height: 29px;
+    background-color: #050505;
+    color: white;
+    border-radius: 50%;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: white;
+    border-color: #777777;
+}
+
+.btn-outline:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* ==================================
+   4. MEMBERSHIP CARDS
+   ================================== */
+
+.pricing-grid {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.plan-card {
+    flex: 1;
+    min-width: 240px;
+    background-color: #101010;
+    padding: 12px;
+    border: 1px solid #333333;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-7px);
+    border-color: #b6ff00;
+}
+
+.plan-heading {
+    background-color: #1c1c1c;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.plan-heading h3 {
+    margin: 0 0 10px;
+}
+
+.plan-heading p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.plan-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.price {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 55px;
+    line-height: 1.2;
+    color: white;
+    margin: 10px 0 25px;
+}
+
+.price span {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.plan-features li {
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #333333;
+}
+
+.plan-features li::before {
+    content: "✓";
+    color: #b6ff00;
+    margin-right: 10px;
+}
+
+.plan-card .btn {
+    width: 100%;
+    margin-top: auto;
+    justify-content: space-between;
+}
+
+.plan-card.featured {
+    background-color: #b6ff00;
+    color: #050505;
+    border: 2px solid #b6ff00;
+}
+
+.featured .plan-heading {
+    background-color: #050505;
+    color: white;
+}
+
+.featured .plan-heading p {
+    color: #aaaaaa;
+}
+
+.featured .price {
+    color: #050505;
+}
+
+.featured .plan-features li {
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+.featured .plan-features li::before {
+    color: black;
+}
+
+.featured .btn {
+    background-color: black;
+    color: white;
+    border-color: black;
+}
+
+.featured .arrow {
+    background-color: white;
+    color: black;
+}
+
+
+/* ==================================
+   5. FORM ELEMENTS
+   ================================== */
+
+label {
+    font-size: 14px;
+}
+
+input,
+select,
+button {
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+select {
+    width: 100%;
+    background-color: #181818;
+    color: white;
+    padding: 14px;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #b6ff00;
+    outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: #b6ff00;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+
+/* ==================================
+   6. CALL TO ACTION
+   ================================== */
+
+.cta {
+    background-color: #b6ff00;
+    color: #050505;
+    padding: 60px 25px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 40px auto;
+}
+
+.cta h2 {
+    font-size: 45px;
+    margin: 0 0 15px;
+}
+
+.cta p {
+    color: #202020;
+}
+
+.cta .btn {
+    background-color: black;
+    border-color: black;
+    color: white;
+}
+
+
+/* ==================================
+   7. FOOTER
+   ================================== */
+
+footer {
+    background-color: #0d0d0d;
+    border-top: 1px solid #303030;
+    padding: 60px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-column:first-child {
+    flex: 1.5;
+}
+
+.footer-column h3 {
+    color: #b6ff00;
+    font-size: 19px;
+}
+
+.footer-column p,
+.footer-column a {
+    color: #999999;
+    font-size: 13px;
+}
+
+.footer-column a:hover {
+    color: #b6ff00;
+}
+
+.footer-logo {
+    width: 220px;
+    margin-bottom: 20px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #292929;
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+
+/* ==================================
+   8. RESPONSIVE DESIGN
+   ================================== */
+
+@media screen and (max-width: 900px) {
+
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .pricing-grid {
+        flex-wrap: wrap;
+    }
+
+    .plan-card {
+        min-width: 230px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .header-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .pricing-grid {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .cta h2 {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}

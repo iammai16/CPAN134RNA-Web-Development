@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Join Us | Ironcore Fitness</title>
+
+    <link rel="stylesheet" href="style/main.css">
+
+    <style>
+
+        /* REGISTRATION PAGE */
+
+        .registration {
+            display: flex;
+            align-items: stretch;
+            gap: 50px;
+            padding: 60px 0;
+        }
+
+
+        /* LEFT SIDE - IMAGE */
+
+        .registration-image {
+            flex: 1;
+            position: relative;
+
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.10),
+                    rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.95)
+                ),
+                url("images/join.jpg"),
+                url("images/gym.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            border: 1px solid #292929;
+            border-bottom: 4px solid #b6ff00;
+            border-radius: 25px;
+
+            min-height: 850px;
+
+            display: flex;
+            align-items: flex-end;
+
+            padding: 40px;
+        }
+
+        .image-content h2 {
+            font-size: clamp(35px, 4vw, 65px);
+            line-height: 1.1;
+            margin: 15px 0;
+        }
+
+        .image-content p {
+            color: #dddddd;
+        }
+
+        .image-content .eyebrow {
+            color: #b6ff00;
+        }
+
+        .image-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0 0;
+        }
+
+        .image-benefits li {
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #ffffff30;
+        }
+
+        .image-benefits li::before {
+            content: "✓";
+            color: #b6ff00;
+            margin-right: 12px;
+        }
+
+
+        /* RIGHT SIDE - FORM */
+
+        .registration-content {
+            flex: 1.15;
+        }
+
+        .registration-content h1 {
+            font-size: clamp(36px, 4.5vw, 60px);
+            margin: 15px 0 20px;
+        }
+
+        .form-intro {
+            margin-bottom: 30px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        fieldset {
+            border: 1px solid #303030;
+            border-radius: 12px;
+            margin: 0 0 25px;
+            padding: 25px;
+            background-color: #0e0e0e;
+        }
+
+        legend {
+            color: #b6ff00;
+            padding: 0 12px;
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .field-label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 20px;
+        }
+
+
+        /* CHECKBOX AND RADIO */
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #181818;
+            border: 1px solid #353535;
+            border-radius: 7px;
+            padding: 10px 13px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            border-color: #b6ff00;
+        }
+
+        .option input {
+            margin: 0;
+        }
+
+
+        /* RANGE SLIDER */
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #aaaaaa;
+        }
+
+
+        /* FORM BUTTONS */
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .form-actions .btn:first-child {
+            flex: 1;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: #999999;
+        }
+
+        .required {
+            color: #b6ff00;
+        }
+
+        .agreement {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12px;
+            color: #aaaaaa;
+        }
+
+        .agreement input {
+            margin-top: 5px;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media screen and (max-width: 1000px) {
+
+            .registration {
+                gap: 25px;
+            }
+
+            .registration-image {
+                padding: 25px;
+            }
+
+            fieldset {
+                padding: 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media screen and (max-width: 750px) {
+
+            .registration {
+                flex-direction: column;
+                padding: 30px 0;
+            }
+
+            .registration-image {
+                min-height: 500px;
+            }
+
+            .registration-content {
+                padding: 10px;
+            }
+
+            .form-actions {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+         ========================= -->
+
+    <header>
+
+        <div class="header-inner">
+
+            <a href="index.html">
+
+                <img class="logo"
+                     src="images/logo.svg"
+                     alt="Ironcore Fitness Logo">
+
+            </a>
+
+            <nav>
+
+                <a href="index.html">Home</a>
+
+                <a href="index.html#about">About Us</a>
+
+                <a href="index.html#facilities">Facilities</a>
+
+                <a href="membership.html">Membership</a>
+
+            </nav>
+
+            <a class="btn"
+               href="register.html"
+               aria-current="page">
+
+                Join Us
+
+                <span class="arrow">&rarr;</span>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main class="container registration">
+
+
+        <!-- LEFT SIDE - IMAGE -->
+
+        <aside class="registration-image">
+
+            <div class="image-content">
+
+                <p class="eyebrow">Your Next Chapter</p>
+
+                <h2>
+
+                    Become Your<br>
+
+                    <span class="highlight">
+
+                        Strongest Self.
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Every transformation begins with a decision.
+                    Make today the day you choose yourself.
+
+                </p>
+
+                <ul class="image-benefits">
+
+                    <li>Modern fitness equipment</li>
+
+                    <li>Flexible membership options</li>
+
+                    <li>Supportive fitness community</li>
+
+                    <li>Programs for every fitness level</li>
+
+                </ul>
+
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT SIDE - REGISTRATION FORM -->
+
+        <section class="registration-content">
+
+            <p class="eyebrow">
+
+                Start Your Journey
+
+            </p>
+
+            <h1>
+
+                Join the Ironcore
+
+                <span class="highlight">Community.</span>
+
+            </h1>
+
+            <p class="form-intro">
+
+                Complete the registration form below
+                and take the first step towards your fitness goals.
+
+            </p>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form action="register.html#demo-notice" method="get">
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <fieldset>
+
+                    <legend>01. Personal Information</legend>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label class="field-label" for="firstname">
+
+                                First Name
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="firstname"
+                                   placeholder="First name"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="field-label" for="lastname">
+
+                                Last Name
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="lastname"
+                                   placeholder="Last name"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label class="field-label" for="email">
+
+                            Email Address
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               placeholder="example@email.com"
+                               required>
+
+                    </div>
+
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="form-group">
+
+                        <label class="field-label" for="phone">
+
+                            Phone Number
+
+                        </label>
+
+                        <input type="tel"
+                               id="phone"
+                               placeholder="Enter a sample phone number">
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label class="field-label" for="password">
+
+                            Sample Password
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="password"
+                               id="password"
+                               placeholder="Enter at least 8 characters"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+
+                        <p class="form-note">
+
+                            Use a fictional password for this demonstration.
+
+                        </p>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- MEMBERSHIP PREFERENCES -->
+
+                <fieldset>
+
+                    <legend>02. Membership Preferences</legend>
+
+
+                    <!-- DROPDOWN -->
+
+                    <div class="form-group">
+
+                        <label class="field-label" for="membership">
+
+                            Select Your Membership
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="membership"
+                                name="membership"
+                                required>
+
+                            <option value="">
+
+                                Choose your membership plan
+
+                            </option>
+
+                            <option value="basic">
+
+                                Basic Plan - $25/month
+
+                            </option>
+
+                            <option value="premium">
+
+                                Premium Plan - $45/month
+
+                            </option>
+
+                            <option value="elite">
+
+                                Elite Plan - $70/month
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CHECKBOXES -->
+
+                    <div class="form-group">
+
+                        <p class="field-label">
+
+                            What Are Your Fitness Goals?
+
+                        </p>
+
+                        <div class="options">
+
+                            <label class="option">
+
+                                <input type="checkbox"
+                                       name="goals"
+                                       value="muscle">
+
+                                Build Muscle
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input type="checkbox"
+                                       name="goals"
+                                       value="weight">
+
+                                Weight Management
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input type="checkbox"
+                                       name="goals"
+                                       value="endurance">
+
+                                Improve Endurance
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input type="checkbox"
+                                       name="goals"
+                                       value="health">
+
+                                Stay Healthy
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RADIO BUTTONS -->
+
+                    <div class="form-group">
+
+                        <p class="field-label">
+
+                            Preferred Training Time
+
+                            <span class="required">*</span>
+
+                        </p>
+
+                        <div class="options">
+
+                            <label class="option">
+
+                                <input type="radio"
+                                       name="time"
+                                       value="morning"
+                                       required>
+
+                                Morning
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input type="radio"
+                                       name="time"
+                                       value="afternoon">
+
+                                Afternoon
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input type="radio"
+                                       name="time"
+                                       value="evening">
+
+                                Evening
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RANGE SLIDER -->
+
+                    <div class="form-group">
+
+                        <label class="field-label" for="fitnesslevel">
+
+                            Current Fitness Level
+
+                        </label>
+
+                        <input type="range"
+                               id="fitnesslevel"
+                               name="fitnesslevel"
+                               min="1"
+                               max="10"
+                               value="5"
+                               step="1">
+
+                        <div class="range-labels">
+
+                            <span>1 - Beginner</span>
+
+                            <span>10 - Advanced</span>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- AGREEMENT -->
+
+                <label class="agreement">
+
+                    <input type="checkbox" required>
+
+                    I understand that this registration form
+                    is part of a fictional classroom project
+                    and does not create a real gym membership.
+
+                </label>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button class="btn" type="submit">
+
+                        Start My Journey
+
+                        <span class="arrow">&rarr;</span>
+
+                    </button>
+
+
+                    <button class="btn btn-outline" type="reset">
+
+                        Clear Form
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-column">
+
+                    <img class="footer-logo"
+                         src="images/logo.svg"
+                         alt="Ironcore Fitness Logo">
+
+                    <p>
+                        Built for progress.
+                        Designed for every fitness level.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <p><a href="index.html">Home</a></p>
+
+                    <p><a href="membership.html">Membership</a></p>
+
+                    <p><a href="register.html">Join Us</a></p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>Opening Hours</h3>
+
+                    <p>Mon - Fri: 6 AM - 11 PM</p>
+
+                    <p>Sat - Sun: 8 AM - 9 PM</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+
+                    &copy; 2026 Ironcore Fitness.
+                    Mai Ngo.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
